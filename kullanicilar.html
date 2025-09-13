@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kullanıcılar – Ersac Stok</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="kullanicilar">
+  <aside id="sidebar">
+    <div class="brand">ERSAC</div>
+    <nav>
+      <a href="#" data-page="dashboard">
+        <i class="ti ti-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" data-page="stok-giris">
+        <i class="ti ti-package"></i> <span>Stok Girişi</span>
+      </a>
+      <a href="#" data-page="malzeme-cikis">
+        <i class="ti ti-tools"></i> <span>Malzeme Çıkışı</span>
+      </a>
+      <a href="#" data-page="raporlar">
+        <i class="ti ti-file-analytics"></i> <span>Raporlar</span>
+      </a>
+      <a href="#" data-page="urun-kart">
+        <i class="ti ti-list-details"></i> <span>Ürün Kartları</span>
+      </a>
+      <a href="#" class="active" data-page="kullanicilar">
+        <i class="ti ti-users"></i> <span>Kullanıcılar</span>
+      </a>
+      <a href="#" data-page="ayarlar">
+        <i class="ti ti-settings"></i> <span>Ayarlar</span>
+      </a>
+    </nav>
+    <div class="bottom">
+      <button id="toggleDark" aria-label="Tema Değiştir">
+        <i class="ti ti-moon"></i>
+      </button>
+      <button id="logout" aria-label="Çıkış Yap">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+  <header id="topbar">
+    <button id="hamburger"><i class="ti ti-menu-2"></i></button>
+    <span class="page-title">Kullanıcılar</span>
+  </header>
+
+  <main id="content">
+    <div class="card">
+      <h2>Personel Listesi</h2>
+      <table class="table-simple">
+        <thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Rol</th><th>İşlem</th></tr></thead>
+        <tbody>
+          <tr><td>Mehmet Aydın</td><td>mehmet@ersac.com</td><td>Admin</td><td><a href="#">Düzenle</a></td></tr>
+          <tr><td>Ayşe Kaya</td><td>ayse@ersac.com</td><td>Depo Sorumlusu</td><td><a href="#">Düzenle</a></td></tr>
+        </tbody>
+      </table>
+      <br>
+      <button class="btn-primary"><i class="ti ti-user-plus"></i> Yeni Kullanıcı</button>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

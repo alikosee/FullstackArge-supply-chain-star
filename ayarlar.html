@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Ayarlar – Ersac Stok</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="ayarlar">
+  <aside id="sidebar">
+    <div class="brand">ERSAC</div>
+    <nav>
+      <a href="#" data-page="dashboard">
+        <i class="ti ti-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" data-page="stok-giris">
+        <i class="ti ti-package"></i> <span>Stok Girişi</span>
+      </a>
+      <a href="#" data-page="malzeme-cikis">
+        <i class="ti ti-tools"></i> <span>Malzeme Çıkışı</span>
+      </a>
+      <a href="#" data-page="raporlar">
+        <i class="ti ti-file-analytics"></i> <span>Raporlar</span>
+      </a>
+      <a href="#" data-page="urun-kart">
+        <i class="ti ti-list-details"></i> <span>Ürün Kartları</span>
+      </a>
+      <a href="#" data-page="kullanicilar">
+        <i class="ti ti-users"></i> <span>Kullanıcılar</span>
+      </a>
+      <a href="#" class="active" data-page="ayarlar">
+        <i class="ti ti-settings"></i> <span>Ayarlar</span>
+      </a>
+    </nav>
+    <div class="bottom">
+      <button id="toggleDark" aria-label="Tema Değiştir">
+        <i class="ti ti-moon"></i>
+      </button>
+      <button id="logout" aria-label="Çıkış Yap">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+  <header id="topbar">
+    <button id="hamburger"><i class="ti ti-menu-2"></i></button>
+    <span class="page-title">Ayarlar</span>
+  </header>
+
+  <main id="content">
+    <div class="card">
+      <h2>Şirket Bilgileri</h2>
+      <form class="form-grid">
+        <label>Şirket Adı
+          <input type="text" value="Ersac Mekanik">
+        </label>
+        <label>Vergi No
+          <input type="text" value="1234567890">
+        </label>
+        <label>E-Posta (Rapor)
+          <input type="email" value="info@ersacmekanik.com">
+        </label>
+        <label>Logo URL
+          <input type="url" placeholder="https://...logo.png">
+        </label>
+        <button type="submit" class="btn-primary">Kaydet</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Görünüm</h2>
+      <label class="switch">Karanlık Mod
+        <input type="checkbox" id="darkSw">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script>
+    darkSw.checked=document.documentElement.classList.contains('dark');
+    darkSw.onchange=()=>document.documentElement.classList.toggle('dark');
+  </script>
+</body>
+</html>

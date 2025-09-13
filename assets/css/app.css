@@ -1,0 +1,308 @@
+/* ------------------------------------------------------ */
+/*  ERSAC MEKANİK – KURUMSAL RENK PALETİ                 */
+/* ------------------------------------------------------ */
+:root {
+  /* Ana palet */
+  --ersac-primary:        #005AAD;
+  --ersac-primary-dark:   #003366;
+  --ersac-primary-light:  #E6F0FF;
+  --ersac-accent:         #00A0E1;
+  --ersac-success:        #34A853;
+  --ersac-danger:         #EA4335;
+  --ersac-text-p:         #1B1B1B;
+  --ersac-text-s:         #5F6368;
+  --ersac-border:         #DADCE0;
+  --ersac-bg:             #FFFFFF;
+  --ersac-card:           #FFFFFF;
+
+  /* Eski değişkenlere atama → mevcut kod bozulmasın */
+  --primary:              var(--ersac-primary);
+  --bg:                   var(--ersac-bg);
+  --sidebar:              var(--ersac-primary-dark);
+  --sidebar-text:         #B8C5D1;
+  --card:                 var(--ersac-card);
+  --text:                 var(--ersac-text-p);
+}
+
+/* ------------------------------------------------------ */
+/*  DARK MODE – data-theme="dark"                        */
+/* ------------------------------------------------------ */
+[data-theme="dark"] {
+  --ersac-primary-light:  #0D1B2A;
+  --ersac-bg:             #0D1117;
+  --ersac-card:           #161B22;
+  --ersac-text-p:         #E6EDF3;
+  --ersac-border:         #30363D;
+
+  /* Eski değişkenlere yeniden ata */
+  --bg:                   var(--ersac-bg);
+  --card:                 var(--ersac-card);
+  --text:                 var(--ersac-text-p);
+}
+
+/* ------------------------------------------------------ */
+/*  GENEL                                                */
+/* ------------------------------------------------------ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { text-decoration: none; color: inherit; }
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: inherit;
+}
+
+/* ------------------------------------------------------ */
+/*  SIDEBAR                                              */
+/* ------------------------------------------------------ */
+#sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: var(--ersac-primary-dark);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  transition: width .3s;
+}
+#sidebar.collapsed { width: 64px; }
+#sidebar .brand {
+  padding: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px; /* Ersac stil */
+}
+#sidebar nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+#sidebar nav a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 12px;
+  border-radius: 6px;
+  transition: background .2s;
+}
+#sidebar nav a:hover,
+#sidebar nav a.active {
+  background: #ffffff14;
+  color: #fff;
+}
+#sidebar .bottom {
+  padding: 16px;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #ffffff1a;
+}
+
+/* ------------------------------------------------------ */
+/*  TOPBAR                                               */
+/* ------------------------------------------------------ */
+#topbar {
+  height: 56px;
+  margin-left: 240px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: var(--ersac-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  transition: margin .3s;
+}
+#sidebar.collapsed ~ #topbar { margin-left: 64px; }
+#topbar #hamburger { display: none; font-size: 22px; }
+@media (max-width: 768px) {
+  #sidebar { left: -240px; }
+  #sidebar.open { left: 0; }
+  #topbar { margin-left: 0; }
+  #topbar #hamburger { display: block; }
+}
+
+/* ------------------------------------------------------ */
+/*  CONTENT                                              */
+/* ------------------------------------------------------ */
+#content {
+  margin-left: 240px;
+  padding: 32px;
+  min-height: calc(100vh - 56px);
+  transition: margin .3s;
+}
+#sidebar.collapsed ~ #content { margin-left: 64px; }
+@media (max-width: 768px) { #content { margin-left: 0; } }
+
+/* ------------------------------------------------------ */
+/*  KART                                                 */
+/* ------------------------------------------------------ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--ersac-card);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+.card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ersac-text-s);
+  margin-bottom: 8px;
+}
+.card .value {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------ */
+/*  FORMLAR                                              */
+/* ------------------------------------------------------ */
+.form-grid {
+  display: grid;
+  gap: 16px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.form-grid label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--ersac-border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--ersac-card);
+  color: var(--ersac-text-p);
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--ersac-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--ersac-accent);
+}
+.btn-secondary {
+  background: #fff;
+  color: var(--ersac-primary);
+  border-color: var(--ersac-primary);
+}
+.btn-secondary:hover {
+  background: var(--ersac-primary-light);
+}
+
+/* ------------------------------------------------------ */
+/*  TABLO                                                */
+/* ------------------------------------------------------ */
+.table-simple {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table-simple th,
+.table-simple td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--ersac-border);
+}
+.table-simple th {
+  font-weight: 600;
+  background: var(--ersac-primary-light);
+}
+
+/* ------------------------------------------------------ */
+/*  TAB                                                  */
+/* ------------------------------------------------------ */
+.tab {
+  border-bottom: 1px solid var(--ersac-border);
+  margin-bottom: 16px;
+}
+.tablinks {
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ersac-text-s);
+  cursor: pointer;
+}
+.tablinks.active {
+  color: var(--ersac-primary);
+  border-bottom: 2px solid var(--ersac-primary);
+}
+.tabcontent {
+  display: none;
+}
+
+/* ------------------------------------------------------ */
+/*  SWITCH (DARK TOGGLE)                                 */
+/* ------------------------------------------------------ */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  width: 40px;
+  height: 22px;
+  background: #ccc;
+  border-radius: 22px;
+  position: relative;
+  transition: background .3s;
+}
+.slider:before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .3s;
+}
+input:checked + .slider {
+  background: var(--ersac-primary);
+}
+input:checked + .slider:before {
+  transform: translateX(18px);
+}

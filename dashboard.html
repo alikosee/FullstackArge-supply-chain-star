@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard – Ersac Stok</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="dashboard">
+  <aside id="sidebar">
+    <div class="brand">ERSAC</div>
+    <nav>
+      <a href="#" class="active" data-page="dashboard">
+        <i class="ti ti-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" data-page="stok-giris">
+        <i class="ti ti-package"></i> <span>Stok Girişi</span>
+      </a>
+      <a href="#" data-page="malzeme-cikis">
+        <i class="ti ti-tools"></i> <span>Malzeme Çıkışı</span>
+      </a>
+      <a href="#" data-page="raporlar">
+        <i class="ti ti-file-analytics"></i> <span>Raporlar</span>
+      </a>
+      <a href="#" data-page="urun-kart">
+        <i class="ti ti-list-details"></i> <span>Ürün Kartları</span>
+      </a>
+      <a href="#" data-page="kullanicilar">
+        <i class="ti ti-users"></i> <span>Kullanıcılar</span>
+      </a>
+      <a href="#" data-page="ayarlar">
+        <i class="ti ti-settings"></i> <span>Ayarlar</span>
+      </a>
+    </nav>
+    <div class="bottom">
+      <button id="toggleDark" aria-label="Tema Değiştir">
+        <i class="ti ti-moon"></i>
+      </button>
+      <button id="logout" aria-label="Çıkış Yap">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+  <header id="topbar">
+    <button id="hamburger"><i class="ti ti-menu-2"></i></button>
+    <span class="page-title">Dashboard</span>
+  </header>
+
+  <main id="content">
+    <div class="kpi-row">
+      <div class="card"><h3>Toplam Stok SKUs</h3><div class="value">1 247</div><small>↑ %4,3 bu ay</small></div>
+      <div class="card"><h3>Bugünkü Çıkış Adedi</h3><div class="value">38</div><small>↓ %12 geçen hafta</small></div>
+      <div class="card"><h3>Kritik (＜Min) Ürün</h3><div class="value" style="color:var(--ersac-danger)">7</div><small>3 Split / 4 Boru</small></div>
+    </div>
+
+    <div class="card">
+      <h3>Son 7 Gün Stok Hareketi</h3>
+      <canvas id="chartArea" height="90"></canvas>
+    </div>
+
+    <div class="quick-action card">
+      <h3>Hızlı Aksiyon</h3>
+      <button class="btn-primary" onclick="quickStockIn()">+ Hızlı Stok Girişi</button>
+      <button class="btn-secondary" onclick="quickStockOut()">+ Hızlı Malzeme Çıkışı</button>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Area chart örneği
+    new Chart(document.getElementById('chartArea'),{
+      type:'line',
+      data:{
+        labels:['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],
+        datasets:[{
+          label:'Toplam Giriş',
+          data:[12,19,10,17,24,30,22],
+          borderColor:'#00A0E1',
+          backgroundColor:'rgba(0,160,225,.15)',
+          tension:.35
+        }]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}}
+    );
+    function quickStockIn(){alert('Stok Girişi modalı açılacak')}
+    function quickStockOut(){alert('Malzeme Çıkışı modalı açılacak')}
+  </script>
+</body>
+</html>

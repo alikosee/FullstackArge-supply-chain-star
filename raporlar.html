@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Raporlar – Ersac Stok</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="raporlar">
+  <aside id="sidebar">
+    <div class="brand">ERSAC</div>
+    <nav>
+      <a href="#" data-page="dashboard">
+        <i class="ti ti-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" data-page="stok-giris">
+        <i class="ti ti-package"></i> <span>Stok Girişi</span>
+      </a>
+      <a href="#" data-page="malzeme-cikis">
+        <i class="ti ti-tools"></i> <span>Malzeme Çıkışı</span>
+      </a>
+      <a href="#" class="active" data-page="raporlar">
+        <i class="ti ti-file-analytics"></i> <span>Raporlar</span>
+      </a>
+      <a href="#" data-page="urun-kart">
+        <i class="ti ti-list-details"></i> <span>Ürün Kartları</span>
+      </a>
+      <a href="#" data-page="kullanicilar">
+        <i class="ti ti-users"></i> <span>Kullanıcılar</span>
+      </a>
+      <a href="#" data-page="ayarlar">
+        <i class="ti ti-settings"></i> <span>Ayarlar</span>
+      </a>
+    </nav>
+    <div class="bottom">
+      <button id="toggleDark" aria-label="Tema Değiştir">
+        <i class="ti ti-moon"></i>
+      </button>
+      <button id="logout" aria-label="Çıkış Yap">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+  <header id="topbar">
+    <button id="hamburger"><i class="ti ti-menu-2"></i></button>
+    <span class="page-title">Raporlar</span>
+  </header>
+
+  <main id="content">
+    <div class="card">
+      <h2>Rapor Oluştur</h2>
+      <div class="form-grid" style="max-width:480px">
+        <label>
+          Başlangıç Tarihi
+          <input id="start" type="date" value="<%= new Date().toISOString().slice(0,10) %>">
+        </label>
+        <label>
+          Bitiş Tarihi
+          <input id="end" type="date" value="<%= new Date().toISOString().slice(0,10) %>">
+        </label>
+        <label>
+          Rapor Türü
+          <select id="tur">
+            <option>Günlük</option>
+            <option>Haftalık</option>
+            <option>Aylık</option>
+            <option>Özel Aralık</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button class="btn-primary" onclick="indir('pdf')"><i class="ti ti-file-text"></i> PDF İndir</button>
+          <button class="btn-secondary" onclick="indir('excel')"><i class="ti ti-file-spreadsheet"></i> Excel İndir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Önceki Raporlarım</h3>
+      <table class="table-simple">
+        <thead><tr><th>Tarih Aralığı</th><th>Tür</th><th>İşlem</th></tr></thead>
+        <tbody>
+          <tr><td>01-07 Haz 2025</td><td>Haftalık</td><td><a href="#">İndir</a></td></tr>
+          <tr><td>May 2025</td><td>Aylık</td><td><a href="#">İndir</a></td></tr>
+        </tbody>
+      </table

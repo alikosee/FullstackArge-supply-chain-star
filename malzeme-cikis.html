@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Malzeme Çıkışı – Ersac Stok</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="malzeme-cikis">
+  <aside id="sidebar">
+    <div class="brand">ERSAC</div>
+    <nav>
+      <a href="#" data-page="dashboard">
+        <i class="ti ti-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" data-page="stok-giris">
+        <i class="ti ti-package"></i> <span>Stok Girişi</span>
+      </a>
+      <a href="#" class="active" data-page="malzeme-cikis">
+        <i class="ti ti-tools"></i> <span>Malzeme Çıkışı</span>
+      </a>
+      <a href="#" data-page="raporlar">
+        <i class="ti ti-file-analytics"></i> <span>Raporlar</span>
+      </a>
+      <a href="#" data-page="urun-kart">
+        <i class="ti ti-list-details"></i> <span>Ürün Kartları</span>
+      </a>
+      <a href="#" data-page="kullanicilar">
+        <i class="ti ti-users"></i> <span>Kullanıcılar</span>
+      </a>
+      <a href="#" data-page="ayarlar">
+        <i class="ti ti-settings"></i> <span>Ayarlar</span>
+      </a>
+    </nav>
+    <div class="bottom">
+      <button id="toggleDark" aria-label="Tema Değiştir">
+        <i class="ti ti-moon"></i>
+      </button>
+      <button id="logout" aria-label="Çıkış Yap">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+  <header id="topbar">
+    <button id="hamburger"><i class="ti ti-menu-2"></i></button>
+    <span class="page-title">Malzeme Çıkışı</span>
+  </header>
+
+  <main id="content">
+    <div class="card">
+      <h2>Malzeme Çıkışı</h2>
+      <form id="formCikis" class="form-grid">
+        <label>
+          Müşteri / Şirket Adı
+          <input name="musteri" type="text" placeholder="A Ofisi" required>
+        </label>
+        <label>
+          Yetkili Ad-Soyad
+          <input name="yetkili" type="text" required>
+        </label>
+        <label>
+          Telefon
+          <input name="tel" type="tel" placeholder="05xx xxx xx xx" required>
+        </label>
+        <label>
+          Kullanım Nedeni
+          <select name="neden" required>
+            <option value="">Seçiniz</option>
+            <option>Bakım</option>
+            <option>Bakım ve Arıza</option>
+            <option>Yeni Proje</option>
+          </select>
+        </label>
+        <label>
+          Çıkış Tarihi
+          <input name="tarih" type="date" value="<%= new Date().toISOString().slice(0,10) %>" required>
+        </label>
+
+        <label>
+          Ürün(ler)
+          <textarea name="urunler" rows="3" placeholder="Split Klima 9000 Btu 2 adet&#10;Bakır Boru 1/4-3/8 10 m" required></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Kaydet & Stok Düş</button>
+          <button type="reset" class="btn-secondary">Temizle</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script>
+    formCikis.onsubmit=e=>{
+      e.preventDefault();
+      alert('Malzeme çıkışı yapıldı ve stok güncellendi.');
+      formCikis.reset();
+    };
+  </script>
+</body>
+</html>
